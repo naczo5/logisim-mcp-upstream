@@ -94,6 +94,11 @@ def run_test_vector(
     ``vector_path`` is a Logisim ``.vec`` file: first line is the header
     with pin labels (``[N]`` suffix for buses), subsequent lines are
     value rows (``0``, ``1``, ``0xFF``, ``x`` for don't-care).
+
+    Note: ``--test-vector`` resets circuit state between rows by default,
+    so it is intended for combinational tests. For stateful, clocked, or
+    asynchronous latch circuits where state must persist across rows,
+    prefer ``simulate_sequential``.
     """
     res = run_java(
         ["--test-vector", circuit, str(vector_path), str(path)],

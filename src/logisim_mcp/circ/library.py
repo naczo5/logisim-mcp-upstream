@@ -86,7 +86,8 @@ class ComponentSpec:
         for p in self.ports:
             if p.label == label:
                 return p
-        raise LookupError(f"{self.type_key} has no port {label!r}")
+        valid = [p.label for p in self.ports]
+        raise LookupError(f"{self.type_key} has no port {label!r}; valid ports: {valid}")
 
 
 # --- Gate port geometry -----------------------------------------------------

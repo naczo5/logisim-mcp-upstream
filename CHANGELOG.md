@@ -24,6 +24,16 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Fixed
 
+- `create_circuit_file` now populates Logisim-evolution's default
+  `<mappings>` and `<toolbar>` instead of empty `<mappings/>` and
+  `<toolbar/>`, so newly created `.circ` files open in the GUI with the
+  standard Poke/Edit/Wiring tools, pins, gates, and mouse bindings intact.
+- `connect` (and `ComponentSpec.port_by_label`) now include valid port
+  names in unknown-port errors, document common port labels (`"tip"`,
+  `"in0"`, etc.), and placement tools return `"ports"` in their result.
+- `run_test_vector` documents that `--test-vector` resets circuit state
+  between rows and points at `simulate_sequential` for stateful or
+  asynchronous circuits.
 - `run_test_circuit` fails cleanly on a project without a test bench:
   `--test-circuit` needs the `logisim_test_verif` circuit Logisim saves
   from its test-bench flow; on other files Logisim 5.0.0 NPEs
